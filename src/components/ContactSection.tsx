@@ -7,6 +7,7 @@ export function ContactSection() {
   const send = useServerFn(submitContact);
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [err, setErr] = useState("");
+  const [saved, setSaved] = useState(true);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -14,11 +15,12 @@ export function ContactSection() {
     const f = Object.fromEntries(new FormData(form)) as Record<string, string>;
     setStatus("sending");
     try {
-      await send({ data: f });
+      const result = await send({ data: f });
       form.reset();
+      setSaved(result.saved);
       setStatus("done");
     } catch (x) {
-      setErr(x instanceof Error && x.message.includes("Too many") ? x.message : "Please check your details and try again.");
+      setErr(x instanceof Error ? x.message : "Could not send your enquiry. Please try again.");
       setStatus("error");
     }
   }
@@ -49,7 +51,13 @@ export function ContactSection() {
               <button type="submit" disabled={status === "sending"}>
                 {status === "sending" ? "SENDING…" : "SEND ENQUIRY"} <ArrowRight size={16} />
               </button>
-              {status === "done" && <p className="itec-form-msg">Thank you — your enquiry has been sent.</p>}
+              {status === "done" && (
+                <p className="itec-form-msg">
+                  {saved
+                    ? "Your enquiry has been emailed to us."
+                    : "Your enquiry was emailed, but could not be saved to our records."}
+                </p>
+              )}
               {status === "error" && <p className="itec-form-msg itec-form-err">{err}</p>}
             </form>
           </div>

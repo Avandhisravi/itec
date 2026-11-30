@@ -78,8 +78,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ITEC LTD" },
-      { name: "description", content: "ITEC LTD — International Trading & Export Company" },
+      { name: "google-site-verification", content: "slzK3_Pw3DRJF1iXF5XXww_inTBYPwCgx7ypY1Ed9ZM" },
+      { title: "ITEC LTD | International Trading & Export Company" },
+      {
+        name: "description",
+        content:
+          "ITEC LTD is a London-based international trading and export company specializing in global product sourcing, import and export, freight forwarding, and end-to-end trade coordination.",
+      },
+      { name: "author", content: "ITEC LTD" },
+      {
+        name: "robots",
+        content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      },
+      { name: "theme-color", content: "#ffaa00" },
+      { property: "og:site_name", content: "ITEC LTD" },
+      { property: "og:locale", content: "en_GB" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

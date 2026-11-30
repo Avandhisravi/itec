@@ -9,22 +9,101 @@ import gContainers from "@/assets/g-containers.jpg";
 import gWarehouse from "@/assets/g-warehouse.jpg";
 import gTruck from "@/assets/g-truck.jpg";
 
+const SITE_URL = "https://www.itec.llc";
+
+const STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: "ITEC LTD",
+      url: SITE_URL,
+      logo: `${SITE_URL}/logo.jpeg`,
+      description:
+        "International Trading & Export Company providing global product sourcing, import and export, freight forwarding, and end-to-end trade coordination.",
+      slogan: "Trade Beyond Boundaries.",
+      email: "info@itec.llc",
+      telephone: "+447741109790",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "19 Ansell House, Mile End Road, Whitechapel",
+        addressLocality: "London",
+        postalCode: "E1 4UU",
+        addressCountry: "GB",
+      },
+      sameAs: [
+        "https://instagram.com/itec.ltd?srtk=anphazZyY2t5eXNv&utm_source=qr",
+        "https://www.linkedin.com/company/knp-global-traders/",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "ITEC LTD",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      inLanguage: "en-GB",
+    },
+    {
+      "@type": "Service",
+      serviceType: "International Trading, Product Sourcing & Freight Forwarding",
+      provider: { "@id": `${SITE_URL}/#organization` },
+      areaServed: "Worldwide",
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "ITEC LTD Trade Services",
+        itemListElement: [
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "International Import & Export" } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Global Product Sourcing" } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Freight Forwarding & Logistics Coordination" } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "End-to-End Trade Solutions" } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Sourcing & Supply" } },
+        ],
+      },
+    },
+  ],
+};
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "ITEC LTD | Trade Beyond Boundaries" },
+      { title: "ITEC LTD | International Trading & Export Company — Trade Beyond Boundaries" },
       {
         name: "description",
         content:
-          "ITEC LTD — international sourcing, import and export, freight forwarding and end-to-end trade coordination.",
+          "ITEC LTD is a London-based international trading and export company specializing in global product sourcing, import and export, freight forwarding, and end-to-end trade coordination.",
+      },
+      {
+        name: "keywords",
+        content:
+          "ITEC LTD, international trading, export company, global product sourcing, import and export, freight forwarding, logistics coordination, cross-border trade, London trading company, trade beyond boundaries",
       },
       { property: "og:title", content: "ITEC LTD | Trade Beyond Boundaries" },
       {
         property: "og:description",
-        content: "International trade and global connections: sourcing, import/export and logistics.",
+        content:
+          "International trading and export company connecting global markets through reliable sourcing, import/export, freight forwarding, and trade coordination.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/` },
+      { property: "og:image", content: `${SITE_URL}/hero.jpeg` },
+      { property: "og:image:alt", content: "ITEC LTD — International Trading & Export Company" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "ITEC LTD | Trade Beyond Boundaries" },
+      {
+        name: "twitter:description",
+        content:
+          "Global product sourcing, international import and export, freight forwarding, and end-to-end trade coordination.",
+      },
+      { name: "twitter:image", content: `${SITE_URL}/hero.jpeg` },
+    ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(STRUCTURED_DATA),
+      },
     ],
   }),
   component: Index,

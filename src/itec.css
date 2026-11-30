@@ -1019,13 +1019,9 @@ h2 {
     }
 
     .about-page .pillars {
-        grid-template-columns: 1fr;
-        gap: 18px;
-        margin: 0 17px 30px;
-    }
-
-    .about-page .pillars {
-        display: block;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
         border-left: none;
         border-right: none;
         margin: 0 0 30px;
@@ -1038,7 +1034,7 @@ h2 {
         border-left: none;
         border-right: none;
         border-top: 1px solid var(--about-gold);
-        padding: 17px 0 0;
+        padding: 20px 0;
         margin: 0;
         text-align: left;
         box-sizing: border-box;
@@ -1046,7 +1042,13 @@ h2 {
 
     .about-page .pillar:first-child {
         border-top: none;
+        padding-top: 0;
         padding-left: 0;
+    }
+
+    .about-page .pillar:last-child {
+        padding-right: 0;
+        padding-bottom: 0;
     }
 
     .about-page .pillar h3 {
@@ -1063,29 +1065,32 @@ h2 {
     }
 
     .about-page .pillar p,
-    .about-page .values,
+    .about-page .values {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        text-align: left;
+        box-sizing: border-box;
+        font-size: 16px;
+        line-height: 1.65;
+        letter-spacing: 0.2px;
+    }
+
+    .about-page .values {
+        display: flex;
+        flex-direction: column;
+        list-style: none;
+        gap: 8px;
+    }
+
     .about-page .values li {
         display: block;
         width: 100%;
         margin: 0;
         padding: 0;
         text-align: left;
+        list-style: none;
         box-sizing: border-box;
-    }
-
-    .about-page .pillar p,
-    .about-page .values {
-        font-size: 16px;
-        line-height: 1.65;
-    }
-
-    .about-page .values {
-        list-style: none;
-        gap: 6px;
-    }
-
-    .about-page .values li {
-        list-style: none;
     }
 
     .about-page footer {

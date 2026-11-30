@@ -21,6 +21,15 @@ npm i
 npm run dev
 ```
 
+## Contact form email
+
+The contact form sends enquiries server-side through Resend to `avandhisravi@gmail.com`. Configure these server-only environment variables for local development and deployment:
+
+- `RESEND_API_KEY` — your Resend API key
+- `EMAIL_FROM` — a sender address verified with Resend
+
+Set these in the server process environment before starting the app locally. In production, add them as server-side environment variables or secrets in the hosting provider. Do not expose the API key with a `VITE_` variable prefix.
+
 ## Built with
 
 - TanStack Start
