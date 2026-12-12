@@ -1,29 +1,48 @@
+import emailjs from "@emailjs/browser";
 import { useState, type FormEvent } from "react";
-import { useServerFn } from "@tanstack/react-start";
 import { Instagram, Linkedin, ArrowRight, MapPin, Phone, Mail, Globe, ChevronRight } from "lucide-react";
-import { submitContact } from "@/lib/contact.functions";
 
 export function ContactSection() {
-  const send = useServerFn(submitContact);
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [err, setErr] = useState("");
-  const [saved, setSaved] = useState(true);
 
-  async function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const f = Object.fromEntries(new FormData(form)) as Record<string, string>;
-    setStatus("sending");
-    try {
-      const result = await send({ data: f });
-      form.reset();
-      setSaved(result.saved);
-      setStatus("done");
-    } catch (x) {
-      setErr(x instanceof Error ? x.message : "Could not send your enquiry. Please try again.");
-      setStatus("error");
-    }
+ async function onSubmit(e: FormEvent<HTMLFormElement>) {
+  e.preventDefault();
+
+  const form = e.currentTarget;
+
+  setStatus("sending");
+  setErr("");
+
+  try {
+    const formData = new FormData(form);
+
+    const firstName = String(formData.get("first_name") || "");
+    const lastName = String(formData.get("last_name") || "");
+
+    const templateParams = {
+      from_name: `${firstName} ${lastName}`.trim(),
+      from_email: String(formData.get("email") || ""),
+      company: String(formData.get("company") || ""),
+      phone: String(formData.get("phone") || ""),
+      message: String(formData.get("message") || ""),
+    };
+
+   await emailjs.send(
+  "service_1kwoppx",
+  "template_dmqgtjb",
+  templateParams,
+  "KnJmmZQiuSl14Sy6T"
+);
+
+    form.reset();
+    setStatus("done");
+  } catch (error) {
+    console.error("EmailJS error:", error);
+    setErr("Could not send your enquiry. Please try again.");
+    setStatus("error");
   }
+}
 
   return (
     <>
@@ -52,12 +71,10 @@ export function ContactSection() {
                 {status === "sending" ? "SENDING…" : "SEND ENQUIRY"} <ArrowRight size={16} />
               </button>
               {status === "done" && (
-                <p className="itec-form-msg">
-                  {saved
-                    ? "Your enquiry has been emailed to us."
-                    : "Your enquiry was emailed, but could not be saved to our records."}
-                </p>
-              )}
+  <p className="itec-form-msg">
+    Your enquiry has been sent successfully!
+  </p>
+)}
               {status === "error" && <p className="itec-form-msg itec-form-err">{err}</p>}
             </form>
           </div>
